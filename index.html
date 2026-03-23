@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<!-- 🔥 CLAVE PARA CELULAR -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SpeakUp</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: url('https://images.unsplash.com/photo-1485738422979-f5c462d49f74') no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  width:100%;
+  background:#1e3c72;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:white;
+  z-index:1000;
+}
+
+nav a{
+  color:white;
+  margin:0 10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* HERO */
+header{
+  height:100vh;
+  background:rgba(0,0,0,0.6);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+h1{
+  font-size:60px;
+  margin:0;
+}
+
+/* BOTÓN */
+.btn{
+  padding:15px 25px;
+  background:#e53935;
+  color:white;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+  margin-top:20px;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#c62828;
+  transform:scale(1.05);
+}
+
+/* SECCIONES */
+.section{
+  padding:60px 20px;
+  text-align:center;
+  background:rgba(255,255,255,0.95);
+}
+
+/* TARJETAS */
+.cards{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.card{
+  margin:15px;
+  padding:25px;
+  border-radius:15px;
+  width:250px;
+  color:white;
+  font-weight:bold;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card1{ background:#1e3c72; }
+.card2{ background:#e53935; }
+.card3{ background:#3949ab; }
+
+/* FORMULARIO */
+form{
+  max-width:600px;
+  margin:auto;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+/* WHATSAPP */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:white;
+  padding:15px;
+  border-radius:50%;
+  font-size:22px;
+  text-decoration:none;
+  box-shadow:0 5px 10px rgba(0,0,0,0.3);
+  animation:pulse 1.5s infinite;
+}
+
+/* ANIMACIÓN BOTÓN */
+@keyframes pulse{
+  0%{ transform:scale(1); }
+  50%{ transform:scale(1.1); }
+  100%{ transform:scale(1); }
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px){
+
+  nav{
+    flex-direction:column;
+  }
+
+  h1{
+    font-size:35px;
+  }
+
+  header{
+    height:auto;
+    padding:80px 20px;
+  }
+
+  .cards{
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .card{
+    width:90%;
+  }
+
+  .btn{
+    width:90%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div>SpeakUp</div>
+  <div>
+    <a href="#servicios">Servicios</a>
+    <a href="#registro">Registro</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header>
+  <h1>Aprende inglés conmigo</h1>
+  <p>Aprendamos inglés paso a paso</p>
+
+  <button class="btn" onclick="window.location.href='test.html'">
+    Haz tu test gratis
+  </button>
+</header>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios">
+  <h2>Servicios</h2>
+
+  <div class="cards">
+    <div class="card card1">
+      Desde 0<br>
+      <small>Sin conocimientos previos</small>
+    </div>
+
+    <div class="card card2">
+      Nivelación<br>
+      <small>Refuerza tu inglés</small>
+    </div>
+
+    <div class="card card3">
+      Apoyo académico<br>
+      <small>Colegio y universidad</small>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRO -->
+<section class="section" id="registro">
+  <h2>Registro</h2>
+
+  <form id="formulario">
+    <input type="text" placeholder="Nombre" required>
+    <input type="text" placeholder="Apellido" required>
+    <input type="text" placeholder="Dirección" required>
+    <input type="email" placeholder="Correo" required>
+    <input type="tel" placeholder="Teléfono" required>
+    <input type="text" placeholder="Fecha nacimiento (dd/mm/aaaa)" required>
+    <input type="text" placeholder="Provincia" required>
+    <input type="text" placeholder="Ciudad" required>
+    <input type="text" placeholder="País" required>
+
+    <button class="btn" type="submit">Registrarme</button>
+  </form>
+</section>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" href="https://wa.me/593992568377?text=Hola!%20Estoy%20interesado%20en%20aprender%20inglés" target="_blank">💬</a>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+  emailjs.init("lxuAAeis-ackQAS6V");
+})();
+
+const form = document.getElementById("formulario");
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const inputs = form.querySelectorAll("input");
+
+  const data = {
+    nombre: inputs[0].value,
+    apellido: inputs[1].value,
+    direccion: inputs[2].value,
+    email: inputs[3].value,
+    telefono: inputs[4].value,
+    nacimiento: inputs[5].value,
+    provincia: inputs[6].value,
+    ciudad: inputs[7].value,
+    pais: inputs[8].value
+  };
+
+  emailjs.send("service_5q9qyl4", "template_whh84kb", data)
+    .then(() => {
+      alert("Registro enviado ✅");
+      form.reset();
+    });
+});
+</script>
+
+</body>
+</html>

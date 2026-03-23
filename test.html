@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Test de Inglés</title>
+
+<style>
+body{
+  font-family:Arial;
+  background:linear-gradient(135deg,#1e3c72,#e53935);
+  padding:40px;
+}
+
+.container{
+  max-width:800px;
+  margin:auto;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+}
+
+h1{
+  text-align:center;
+}
+
+.question{
+  margin:20px 0;
+}
+
+button{
+  display:block;
+  margin:5px 0;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  width:100%;
+  text-align:left;
+}
+
+.option{
+  background:#1e3c72;
+  color:white;
+}
+
+.option:hover{
+  background:#e53935;
+}
+
+.selected{
+  background:#4CAF50 !important;
+}
+
+input, textarea{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+}
+
+.btn{
+  margin-top:20px;
+  background:#e53935;
+  color:white;
+  text-align:center;
+}
+
+.result{
+  margin-top:20px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Test de Inglés</h1>
+
+<!-- PREGUNTAS OPCIÓN MÚLTIPLE -->
+<div id="quiz"></div>
+
+<!-- ABIERTAS -->
+<div class="question">
+  <p>11. Translate to English:</p>
+  <input id="q11">
+</div>
+
+<div class="question">
+  <p>12. Translate to Spanish:</p>
+  <input id="q12">
+</div>
+
+<div class="question">
+  <p>13. Describe yourself:</p>
+  <textarea id="q13"></textarea>
+</div>
+
+<div class="question">
+  <p>14. Describe your daily routine:</p>
+  <textarea id="q14"></textarea>
+</div>
+
+<div class="question">
+  <p>15. What did you do yesterday?</p>
+  <textarea id="q15"></textarea>
+</div>
+
+<button class="btn" onclick="calcular()">Ver resultado</button>
+
+<div id="resultado" class="result"></div>
+
+</div>
+
+<script>
+const preguntas = [
+  {
+    texto: "1. Choose the correct sentence:",
+    opciones: ["A) She go...", "B) She goes...", "C) She going...", "D) She gone..."],
+    correcta: 1
+  },
+  {
+    texto: "2. I ______ coffee right now.",
+    opciones: ["A) drink", "B) drinks", "C) am drinking", "D) drank"],
+    correcta: 2
+  },
+  {
+    texto: "3. Yesterday I ______ a movie.",
+    opciones: ["A) watch", "B) watched", "C) watching", "D) watches"],
+    correcta: 1
+  },
+  {
+    texto: "4. If I ______ money, I would travel.",
+    opciones: ["A) have", "B) had", "C) will have", "D) having"],
+    correcta: 1
+  },
+  {
+    texto: "5. Choose correct:",
+    opciones: ["A) He have finished", "B) He has finished", "C) He finished has", "D) He finishing"],
+    correcta: 1
+  },
+  {
+    texto: "6. Meaning of cheap:",
+    opciones: ["A) Expensive", "B) Low cost", "C) Fast", "D) Big"],
+    correcta: 1
+  },
+  {
+    texto: "7. I need to ______ a decision.",
+    opciones: ["A) do", "B) make", "C) take", "D) have"],
+    correcta: 1
+  },
+  {
+    texto: "8. Synonym of happy:",
+    opciones: ["A) Sad", "B) Angry", "C) Joyful", "D) Tired"],
+    correcta: 2
+  },
+  {
+    texto: "9. What time does John go to work?",
+    opciones: ["A) 6 AM", "B) 7 AM", "C) 8 AM", "D) 9 AM"],
+    correcta: 2
+  },
+  {
+    texto: "10. What does John do at 6 PM?",
+    opciones: ["A) Goes to work", "B) Wakes up", "C) Goes home", "D) Eats"],
+    correcta: 2
+  }
+];
+
+let respuestas = new Array(preguntas.length).fill(null);
+
+const quiz = document.getElementById("quiz");
+
+preguntas.forEach((p, i) => {
+  let div = document.createElement("div");
+  div.classList.add("question");
+
+  let title = document.createElement("p");
+  title.innerText = p.texto;
+  div.appendChild(title);
+
+  p.opciones.forEach((op, j) => {
+    let btn = document.createElement("button");
+    btn.innerText = op;
+    btn.classList.add("option");
+
+    btn.onclick = () => {
+      respuestas[i] = j;
+
+      let botones = div.querySelectorAll("button");
+      botones.forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    };
+
+    div.appendChild(btn);
+  });
+
+  quiz.appendChild(div);
+});
+
+function calcular(){
+  let puntos = 0;
+
+  respuestas.forEach((r, i) => {
+    if(r === preguntas[i].correcta){
+      puntos++;
+    }
+  });
+
+  let nivel = "";
+
+  if(puntos <= 4){
+    nivel = "Básico (A1)";
+  } else if(puntos <= 7){
+    nivel = "Intermedio (A2–B1)";
+  } else {
+    nivel = "Avanzado (B2+)";
+  }
+
+  document.getElementById("resultado").innerHTML =
+    "Puntaje: " + puntos + "/10 <br> Nivel: " + nivel;
+}
+</script>
+
+</body>
+</html>
